@@ -1,80 +1,64 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>X7CAN PANEL</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X7 SORGU PANELİ</title>
 <style>
-:root{--bg:#090a0d;--panel:#121419;--panel2:#181b22;--line:#292d36;--red:#e32636;--muted:#9298a5;--white:#f4f5f7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,Arial}
-.app{display:flex;min-height:100vh}.side{width:245px;background:#0d0f13;border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0}
-.brand{font-size:22px;font-weight:900;letter-spacing:1.5px;margin:5px 10px 4px}.brand b{color:var(--red)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin:0 10px 32px}
-.navlabel{font-size:10px;color:#737987;letter-spacing:1.7px;margin:22px 11px 9px}.nav button{display:flex;gap:12px;width:100%;border:0;background:transparent;color:#aeb3bd;padding:12px;border-radius:9px;text-align:left;margin:3px 0;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:#251317;color:white}.nav button.active{border-left:3px solid var(--red)}
-.main{margin-left:245px;width:calc(100% - 245px);padding:30px clamp(18px,4vw,55px)}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}.eyebrow{color:var(--red);font-size:11px;letter-spacing:2px;font-weight:800}.top h1{font-size:25px;margin:3px 0}.status{border:1px solid #344b3b;color:#8dd5a0;border-radius:30px;padding:6px 12px;font-size:12px}
-.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}.stat{font-size:28px;font-weight:800;margin-top:6px}.card h3{margin:0 0 6px;font-size:15px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.sectionhead h2{font-size:17px;margin:0}.project{display:flex;align-items:center;justify-content:space-between}.tag{font-size:11px;color:#e8a0a7;background:#32171c;padding:4px 8px;border-radius:20px}
-label{display:block;color:#c4c8d0;font-size:13px;margin:16px 0 7px}input,select{width:100%;background:#0b0d11;color:white;border:1px solid #343945;border-radius:9px;padding:13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--red)}.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--red);color:white;font-weight:750;cursor:pointer;margin-top:14px}.btn.secondary{background:#252a34;border:1px solid #383e4a}.result{margin-top:16px;padding:15px;border-radius:10px;background:#0c0e12;border:1px solid var(--line);display:none}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:#9298a5;font-weight:600}.empty{padding:20px;color:var(--muted);text-align:center}.foot{margin-top:45px;color:#737987;font-size:11px}
-@media(max-width:760px){.side{width:65px;padding:18px 7px}.brand{font-size:13px;margin:8px 3px}.sub,.navlabel,.nav button span{display:none}.nav button{justify-content:center;padding:13px 5px;font-size:18px}.main{margin-left:65px;width:calc(100% - 65px);padding:20px 14px}.grid{grid-template-columns:1fr}.top h1{font-size:21px}}
+:root{--bg:#090b10;--panel:#11151d;--panel2:#171d28;--line:#293243;--red:#e32636;--text:#f4f6fa;--muted:#9aa6b8;--green:#42c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#291018 0,transparent 30%),var(--bg);color:var(--text);font:15px system-ui,Arial}
+.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 28px #e3263633}.brand h1{font-size:19px;margin:0;letter-spacing:1px}.brand small{color:var(--muted)}.tag{border:1px solid #63303a;color:#ff9ba5;padding:7px 11px;border-radius:999px;font-size:12px}
+.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#171d28,#11151d);margin-bottom:18px}.hero h2{margin:0 0 7px;font-size:24px}.hero p{margin:0;color:var(--muted);line-height:1.55}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.nav,.content,.notice{background:var(--panel);border:1px solid var(--line);border-radius:16px}.nav{padding:12px;height:max-content}.nav button{width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:13px;border-radius:10px;margin:3px 0;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:#28151b;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red)}
+.content{padding:20px;min-height:420px}.content h3{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}.field input{width:100%;background:#0b0e14;border:1px solid var(--line);border-radius:10px;color:#fff;padding:13px;font:inherit;outline:none}.field input:focus{border-color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.primary,.secondary{border:0;border-radius:10px;padding:12px 17px;font:600 14px system-ui;cursor:pointer}.primary{background:var(--red);color:white}.secondary{background:#242c39;color:#dce3ee}.result{display:none;margin-top:18px;padding:15px;border-radius:12px;background:#0b1118;border:1px solid var(--line);line-height:1.6}.result.show{display:block}.result strong{color:#fff}.ok{color:var(--green)}.warn{color:#ffb8a0}.notice{padding:14px 16px;margin-top:18px;color:var(--muted);font-size:12px;line-height:1.55}.notice b{color:#ffb8a0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
+.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:500}
+@media(max-width:700px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.fields{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero h2{font-size:21px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="side">
-<div class="brand"><b>X7</b>CAN</div><div class="sub">CONTROL CENTER</div>
-<div class="nav">
-<div class="navlabel">YÖNETİM</div>
-<button class="active" data-page="home">⌂ <span>Genel Bakış</span></button>
-<button data-page="query">⌕ <span>Sorgu Yap</span></button>
-<button data-page="history">◷ <span>Sorgu Geçmişi</span></button>
-<div class="navlabel">SİSTEM</div>
-<button data-page="users">♙ <span>Kullanıcılar</span></button>
-<button data-page="projects">▦ <span>Projeler</span></button>
-<button data-page="settings">⚙ <span>Ayarlar</span></button>
-</div>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">X7</div><div><h1>X7 SORGU PANELİ</h1><small>Demo / Test ortamı</small></div></div><span class="tag">● SİSTEM AKTİF</span></header>
+<section class="hero"><h2>X7 Sorgu Merkezi</h2><p>Ad-soyad, numara ve derin arama alanları yalnızca panel içindeki sentetik test kayıtlarında çalışır. Gerçek kişilere ait veri sorgulamaz.</p></section>
+<div class="layout">
+<aside class="nav">
+<button class="active" data-page="name">Ad Soyad Sorgu</button>
+<button data-page="number">No Sorgu</button>
+<button data-page="tc">TC Biçim Kontrolü</button>
+<button data-page="deep">Derin Sorgu</button>
+<button data-page="history">Sorgu Geçmişi</button>
 </aside>
-<main class="main">
-<header class="top"><div><div class="eyebrow">X7 CAN • KURUCU PANELİ</div><h1 id="title">Genel Bakış</h1></div><div class="status">● PANEL ARAYÜZÜ</div></header>
-<section class="page active" id="home">
-<div class="grid">
-<div class="card"><div class="muted">Kayıtlı Proje</div><div class="stat">6</div></div>
-<div class="card"><div class="muted">Sorgu Geçmişi</div><div class="stat" id="queryCount">0</div></div>
-<div class="card"><div class="muted">Panel Durumu</div><div class="stat" style="font-size:20px;color:#e7a0a7">Arayüz hazır</div></div>
+<main class="content" id="content"></main>
 </div>
-<div class="sectionhead"><h2>Projeler</h2><span class="muted">X7 ekosistemi</span></div>
-<div class="grid">
-<div class="card project"><div><h3>X7 VDS</h3><div class="muted">Bot yönetimi</div></div><span class="tag">PROJE</span></div>
-<div class="card project"><div><h3>X7 OTP</h3><div class="muted">OTP sistemi</div></div><span class="tag">PROJE</span></div>
-<div class="card project"><div><h3>X7 SESLİ SOHBET</h3><div class="muted">Android uygulaması</div></div><span class="tag">PROJE</span></div>
-<div class="card project"><div><h3>X7 TT</h3><div class="muted">Mobil uygulama</div></div><span class="tag">PROJE</span></div>
-<div class="card project"><div><h3>X7 BOT SİSTEMLERİ</h3><div class="muted">Telegram botları</div></div><span class="tag">PROJE</span></div>
-<div class="card project"><div><h3>X7 WEB</h3><div class="muted">Web projeleri</div></div><span class="tag">PROJE</span></div>
+<div class="notice"><b>Gizlilik notu:</b> Bu sürüm gerçek kişi veritabanına bağlı değildir. T.C. kimlik numarasıyla kişi bulma, adres/aile bilgisi çıkarma veya izinsiz kişisel veri toplama özelliği içermez. TC alanı yalnızca 11 haneli biçimi kontrol eder; numara kaydetmez.</div>
 </div>
-</section>
-<section class="page" id="query">
-<div class="card"><h3>Yeni Sorgu</h3><p class="muted">Proje kaydı üzerinde örnek arama yap. Gerçek kullanıcı/sipariş verileri için güvenli bir sunucu ve veritabanı bağlantısı gerekir.</p>
-<label for="kind">Sorgu türü</label><select id="kind"><option value="project">Proje adı</option><option value="id">Proje ID</option></select>
-<label for="term">Aranacak bilgi</label><input id="term" placeholder="Örn: X7 OTP">
-<button class="btn" id="searchBtn">SORGULA</button><div class="result" id="result"></div></div>
-</section>
-<section class="page" id="history"><div class="card"><h3>Sorgu Geçmişi</h3><div class="tablewrap"><table><thead><tr><th>Aranan</th><th>Tür</th><th>Sonuç</th><th>Zaman</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="empty">Henüz sorgu yapılmadı.</td></tr></tbody></table></div></div></section>
-<section class="page" id="users"><div class="card"><h3>Kullanıcı Yönetimi</h3><p class="muted">Kullanıcı kayıtları henüz bir veritabanına bağlı değil.</p><div class="empty">Sunucu bağlantısı bekleniyor.</div></div></section>
-<section class="page" id="projects"><div class="card"><h3>Proje Listesi</h3><p class="muted">X7 VDS • X7 OTP • X7 SESLİ SOHBET • X7 TT • X7 BOT SİSTEMLERİ • X7 WEB</p></div></section>
-<section class="page" id="settings"><div class="card"><h3>Panel Ayarları</h3><p class="muted">Bu sürüm görsel arayüz prototipidir. Gerçek admin girişi, kullanıcı yönetimi ve kalıcı sorgu kayıtları için backend gerekir. Gizli anahtarları HTML içine koyma.</p></div></section>
-<div class="foot">X7CAN PANEL · X7 CAN • KURUCU</div>
-</main></div>
 <script>
-const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.nav button')];
-const names={home:'Genel Bakış',query:'Sorgu Yap',history:'Sorgu Geçmişi',users:'Kullanıcılar',projects:'Projeler',settings:'Ayarlar'};
+const demo=[
+ {name:"Test Kullanıcısı 01",city:"Demo Şehir A",phone:"0500 000 00 01",code:"DEMO-001",group:"Test Grubu A"},
+ {name:"Örnek Kayıt 02",city:"Demo Şehir B",phone:"0500 000 00 02",code:"DEMO-002",group:"Test Grubu B"},
+ {name:"Deneme Profili 03",city:"Demo Şehir C",phone:"0500 000 00 03",code:"DEMO-003",group:"Test Grubu A"}
+];
 let history=[];
-nav.forEach(b=>b.addEventListener('click',()=>{nav.forEach(x=>x.classList.remove('active'));b.classList.add('active');pages.forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));document.getElementById('title').textContent=names[b.dataset.page]}));
-const projects=['X7 VDS','X7 OTP','X7 SESLİ SOHBET','X7 TT','X7 BOT SİSTEMLERİ','X7 WEB'];
-document.getElementById('searchBtn').addEventListener('click',()=>{
- const kind=document.getElementById('kind').value,term=document.getElementById('term').value.trim();
- const out=document.getElementById('result');if(!term){out.style.display='block';out.textContent='Lütfen aranacak bilgiyi yaz.';return}
- const found=kind==='project'?projects.find(x=>x.toLocaleLowerCase('tr').includes(term.toLocaleLowerCase('tr'))):null;
- const status=found?'Kayıt bulundu: '+found:(kind==='id'?'Bu prototipte proje ID kayıtları tanımlı değil.':'Kayıt bulunamadı.');
- out.style.display='block';out.textContent=status;
- history.unshift({term,kind:kind==='project'?'Proje adı':'Proje ID',status,time:new Date().toLocaleString('tr-TR')});
- document.getElementById('queryCount').textContent=history.length;
- document.getElementById('historyRows').innerHTML=history.map(x=>`<tr><td>${escapeHtml(x.term)}</td><td>${x.kind}</td><td>${escapeHtml(x.status)}</td><td>${x.time}</td></tr>`).join('');
-});
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-</script></body></html>
+const content=document.getElementById("content");
+const pages={
+name:`<h3>Ad Soyad Sorgu</h3><p class="sub">Yalnızca sentetik demo kayıtlarında arama yapar.</p><div class="fields"><div class="field"><label>Ad veya test kayıt adı</label><input id="name" placeholder="Örn. Test Kullanıcısı 01"></div><div class="field"><label>İsteğe bağlı demo kodu</label><input id="code" placeholder="DEMO-001"></div></div><div class="actions"><button class="primary" onclick="searchDemo('name')">Demo Sorgula</button><button class="secondary" onclick="clearResult()">Temizle</button></div><div class="result" id="result"></div>`,
+number:`<h3>No Sorgu</h3><p class="sub">Gerçek telefon numaralarını aramaz; yalnızca örnek numaraları kontrol eder.</p><div class="field"><label>Demo numara</label><input id="number" placeholder="0500 000 00 01"></div><div class="actions"><button class="primary" onclick="searchDemo('number')">Demo Sorgula</button></div><div class="result" id="result"></div>`,
+tc:`<h3>TC Biçim Kontrolü</h3><p class="sub">Kişi araması yapılmaz. Girilen değer sunucuya gönderilmez ve saklanmaz.</p><div class="field"><label>11 haneli numara</label><input id="tc" inputmode="numeric" maxlength="11" placeholder="Yalnızca biçim kontrolü"></div><div class="actions"><button class="primary" onclick="checkTc()">Biçimi Kontrol Et</button><button class="secondary" onclick="document.getElementById('tc').value=''">Temizle</button></div><div class="result" id="result"></div>`,
+deep:`<h3>Derin Sorgu</h3><p class="sub">Birden fazla alanda demo kayıt araması yapar.</p><div class="fields"><div class="field"><label>Ad / kayıt adı</label><input id="deepName" placeholder="Test Kullanıcısı"></div><div class="field"><label>Demo şehir</label><input id="deepCity" placeholder="Demo Şehir A"></div><div class="field"><label>Demo numara</label><input id="deepNumber" placeholder="0500 000 00 01"></div><div class="field"><label>Demo kod</label><input id="deepCode" placeholder="DEMO-001"></div></div><div class="actions"><button class="primary" onclick="deepSearch()">Derin Demo Sorgusu</button></div><div class="result" id="result"></div>`,
+history:`<h3>Sorgu Geçmişi</h3><p class="sub">Bu oturumda yapılan demo sorguları.</p><div id="hist"></div>`
+};
+function show(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));content.innerHTML=pages[page];if(page==="history")renderHistory()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
+function result(html){let el=document.getElementById("result");el.innerHTML=html;el.classList.add("show")}
+function clearResult(){let el=document.getElementById("result");el.innerHTML="";el.classList.remove("show")}
+function log(type,q,count){history.unshift({type,q,count});}
+function cards(items){if(!items.length)return '<span class="warn">Eşleşen demo kayıt bulunamadı.</span>';return items.map(x=>`<div style="padding:10px 0;border-bottom:1px solid #293243"><strong>${x.name}</strong><br><span style="color:#9aa6b8">Şehir: ${x.city} · Numara: ${x.phone} · Kod: ${x.code} · Grup: ${x.group}</span></div>`).join("")}
+function searchDemo(type){let q="",items=[];if(type==="name"){let n=document.getElementById("name").value.trim().toLocaleLowerCase("tr"),c=document.getElementById("code").value.trim().toLowerCase();q=n||c;items=demo.filter(x=>(!n||x.name.toLocaleLowerCase("tr").includes(n))&&(!c||x.code.toLowerCase()===c));}else{q=document.getElementById("number").value.trim();items=demo.filter(x=>x.phone===q)}log(type==="name"?"Ad Soyad":"No",q,items.length);result(`<span class="ok">Demo araması tamamlandı.</span><br>Bulunan kayıt: ${items.length}<br>${cards(items)}`)}
+function deepSearch(){let n=document.getElementById("deepName").value.trim().toLocaleLowerCase("tr"),c=document.getElementById("deepCity").value.trim().toLocaleLowerCase("tr"),p=document.getElementById("deepNumber").value.trim(),k=document.getElementById("deepCode").value.trim().toLowerCase();let q=[n,c,p,k].filter(Boolean).join(" / ");let items=demo.filter(x=>(!n||x.name.toLocaleLowerCase("tr").includes(n))&&(!c||x.city.toLocaleLowerCase("tr").includes(c))&&(!p||x.phone===p)&&(!k||x.code.toLowerCase()===k));log("Derin Sorgu",q,items.length);result(`<span class="ok">Derin demo araması tamamlandı.</span><br>Bulunan kayıt: ${items.length}<br>${cards(items)}`)}
+function checkTc(){let v=document.getElementById("tc").value.trim();let valid=/^[0-9]{11}$/.test(v);log("TC biçim kontrolü",valid?"11 haneli biçim":"Geçersiz biçim",0);result(valid?'<span class="ok">Biçim uygun: 11 rakam girildi.</span><br>Bu sonuç kimlik doğrulaması değildir ve herhangi bir kişiyi bulmaz.':'<span class="warn">Biçim uygun değil. 11 rakam girilmelidir.</span><br>Girilen değer kaydedilmedi.')}
+function renderHistory(){let el=document.getElementById("hist");if(!history.length){el.innerHTML='<p class="sub">Henüz sorgu yok.</p>';return}el.innerHTML='<table class="history"><thead><tr><th>Tür</th><th>Arama</th><th>Sonuç</th></tr></thead><tbody>'+history.map(x=>`<tr><td>${x.type}</td><td>${x.q||"—"}</td><td>${x.count}</td></tr>`).join("")+'</tbody></table>'}
+show("name");
+</script>
+</body>
+</html>
